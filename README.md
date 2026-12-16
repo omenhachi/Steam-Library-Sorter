@@ -31,11 +31,38 @@ files?"** button in the GUI any time to see the exact path of each one.
 
 \---
 
-## Requirements
+## Download (Windows)
+
+No Python needed. Download `Steam-Library-Sorter-<version>-windows-x64.zip` from the
+[Releases page](https://github.com/omenhachi/Steam-Library-Sorter/releases) and unzip it. It
+contains:
+
+|File|What it is|
+|-|-|
+|`SteamLibrarySorter.exe`|The main GUI app.|
+|`SteamCollectionsAutomation.exe`|Builds real Steam Collections from your categories.|
+|`SteamListGames.exe`|Command-line library fetch.|
+|`README.md`, `LICENSE`, `VERSION.txt`, `SHA256SUMS.txt`|Docs, license, build version/commit, and exe checksums.|
+
+* **Stable** — the newest `v*` release (marked "Latest").
+* **Nightly** — the `nightly` pre-release, rebuilt from every change to `main`. May be unstable.
+* **Run it manually** — Actions tab → "Build and publish exes" → "Run workflow". Tick *publish* to
+release from `main` (nightly) or a `v*` tag; otherwise it only builds a downloadable artifact.
+
+The `.exe` files are not code-signed, so Windows SmartScreen or your antivirus may warn about
+them. Choose "More info" → "Run anyway". To verify a download, compare the zip against the
+`.sha256` file on the release page, or the exes against `SHA256SUMS.txt` inside the zip
+(`Get-FileHash <file>` in PowerShell).
+
+\---
+
+## Requirements (running from source)
 
 * Python 3.9+
 * `pip install requests`
 * `pip install pyautogui pygetwindow` (only needed for `steam\_ui\_automation.py`)
+* Or with [uv](https://docs.astral.sh/uv/): `uv sync --all-groups`, then
+`uv run python steam\_library\_gui.py`
 * `tkinter` for the GUI — already included with Python on Windows/macOS; on Linux, install with
 `sudo apt install python3-tk`
 
@@ -136,17 +163,17 @@ is focused, which should be Steam.
 
 ## Building a standalone .exe
 
+Releases are built automatically by GitHub Actions (`.github/workflows/build.yml`): every
+change to `main` updates the `nightly` pre-release, and pushing a tag like `v1.0.0` publishes a
+permanent release. To build locally, run the same commands:
+
 ```
-pip install auto-py-to-exe
-auto-py-to-exe
+uv sync --locked --all-groups
+uv run pyinstaller --onefile --windowed --name SteamLibrarySorter steam\_library\_gui.py
 ```
 
-Set **Script Location** to `steam\_library\_gui.py`, choose **One File**, and choose **Window
-Based** under Console Window so no terminal window appears behind it. Click Convert — the
-finished `.exe` appears in an `output` folder next to the script.
-
-Windows may show a SmartScreen warning the first time you run a new `.exe` like this, since
-it isn't a recognized/signed publisher. Choose "More info" → "Run anyway."
+The finished `.exe` appears in `dist/`. Windows may show a SmartScreen warning the first time
+you run an unsigned `.exe` like this. Choose "More info" → "Run anyway."
 
 \---
 

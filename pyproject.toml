@@ -1,0 +1,14 @@
+[project]
+name = "steam-library-sorter"
+version = "0.1.0"
+description = "Browse, tag and categorise your Steam library."
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["requests"]
+
+[dependency-groups]
+automation = ["pyautogui", "pygetwindow"]
+build = ["pyinstaller"]
+
+[tool.uv]
+package = false
